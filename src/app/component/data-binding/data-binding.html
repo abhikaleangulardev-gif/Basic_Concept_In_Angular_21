@@ -1,0 +1,309 @@
+<p>data-binding works!</p>
+
+<!-- string interpolation binding -->
+<h4 class="text-info">String Interpolation Binding Example</h4>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Course Name</th>
+            <th>Roll No.</th>
+            <th>Product Price</th>
+            <th>Is Active</th>
+            <th>Date Value</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <span>{{courseName}}</span>
+            </td>
+            <td>
+                <span>{{rollNo}}</span>
+            </td>
+            <td>
+                <span>{{productPrice | currency:'INR'}}</span>
+            </td>
+            <td>
+                <span>{{isActiveList}}</span>
+            </td>
+            <td>
+                <span>{{ isDate | date:'dd/MM/yyyy' }}</span>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+
+<!-- string interpolation binding -->
+<h4 class="text-info mt-5">Property Binding Example</h4>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Course Name</th>
+            <th>Roll No.</th>
+            <th>Product Price</th>
+            <th>Is Active</th>
+            <th>Date Value</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <span [textContent]="courseName"></span>
+            </td>
+            <td>
+                <span [textContent]="rollNo"></span>
+            </td>
+            <td>
+                <span [textContent]="productPrice | currency:'INR'"></span>
+            </td>
+            <td>
+                <span [textContent]="isActiveList"></span>
+            </td>
+            <td>
+                <span [innerText]="isDate | date:'dd/MM/yyyy'"></span>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- Array -->
+<div class="card text-center">
+    <div class="card-header">
+        <h3 class="text-success">City Name @For Loop</h3>
+    </div>
+    <div class="card-body">
+        <ul class="list-group">
+            @for (city of isCityList; track $index) {
+            <li class="list-group-item">{{city}}</li>
+            }
+        </ul>
+    </div>
+</div>
+
+<div class="card text-center">
+    <div class="card-header">
+        <h3 class="text-success">Roll No @For Loop</h3>
+    </div>
+    <div class="card-body">
+        <ul class="list-group">
+            @for (roll of isRollList; track $index) {
+            <li class="list-group-item">{{roll}}</li>
+            }
+        </ul>
+    </div>
+</div>
+
+<div class="card text-center my-3">
+    <div class="card-header">
+        <h3 class="text-success">Active No @For Loop</h3>
+    </div>
+    <div class="card-body">
+        <ul class="list-group">
+            @for (acitve of isActiveList; track $index) {
+            <li class="list-group-item">{{acitve}}</li>
+            }
+        </ul>
+    </div>
+</div>
+
+<div class="card text-center">
+    <div class="card-header">
+        <h3 class="text-success">CombineDataTypeArray No @For Loop</h3>
+    </div>
+    <div class="card-body">
+        <ul class="list-group">
+            @for (combindatatypearray of isCombineDataTypeArrayData; track $index) {
+            <li class="list-group-item">{{combindatatypearray}}</li>
+            }
+        </ul>
+    </div>
+</div>
+
+<div class="card text-center">
+    <div class="card-header">
+        <h3 class="text-success">Student List Information @For Loop</h3>
+    </div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>age</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (std of isStudenList; track $index) {
+                <tr>
+                    <td><span [textContent]="std.fullname"></span></td>
+                    <td><span [textContent]="std.age"></span></td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- object -->
+<h3 class="text-secondary my-5">My Student Name Object</h3>
+<ul class="list-group">
+    <li class="list-group-item">{{mystudentName.firstname}}</li>
+    <li class="list-group-item" [innerHTML]="mystudentName.lastname"></li>
+</ul>
+
+<!-- object inside object and array -->
+<h3 class="text-warning my-5">My FullDetails Student Information Object</h3>
+<div class="card">
+    <div class="card-header">
+        <h3 class="text-primary text-center">Student Information</h3>
+    </div>
+    <div class="card-body">
+        <ul class="list-group">
+            <li class="list-group-item">First Name:- <strong>{{myFullDetailsStudentInfo.firstname}}</strong></li>
+            <li class="list-group-item">Last Name:- <strong>{{myFullDetailsStudentInfo.lastname}}</strong></li>
+            <li class="list-group-item">Age:- <strong>{{myFullDetailsStudentInfo.age}}</strong></li>
+            <li class="list-group-item">Contact Number:- <strong>{{myFullDetailsStudentInfo.contact}}</strong></li>
+            <li class="list-group-item">Email Address:- <strong>{{myFullDetailsStudentInfo.email}}</strong></li>
+            <li class="list-group-item">City Name:- <strong>{{myFullDetailsStudentInfo.address.city}}</strong></li>
+            <li class="list-group-item">State Name:- <strong>{{myFullDetailsStudentInfo.address.state}}</strong></li>
+            <li class="list-group-item">Pin Code:- <strong>{{myFullDetailsStudentInfo.address.pinCode}}</strong></li>
+            <li class="list-group-item">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Skills</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (skills of myFullDetailsStudentInfo.skills; track $index) {
+                        <tr>
+                            <td><span [textContent]="skills"></span></td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<p [class]="className">My Angular 21</p>
+
+<input [type]="inputtype" aria-label="input" class="form-control">
+
+
+<h3 class="text-success my-3">Event Binding</h3>
+<!-- $event -->
+
+<div class="row my-5">
+    <div class="col-sm-12">
+        <select class="custom-select" id="inputGroupSelect01" aria-label="selectState" (change)="onCitydisplay($event)">
+            <option selected>Choose...</option>
+            <option value="Pune">Pune</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Thane">Thane</option>
+            <option value="Amravati">Amravati</option>
+            <option value="Nagpur">Nagpur</option>
+        </select>
+    </div>
+</div>
+
+<!-- @ViewChild -->
+<div class="row my-5">
+    <div class="col-sm-12">
+        <select class="custom-select" id="inputGroupSelect01" aria-label="selectState" #isSelectCityName
+            (change)="onCityNamedisplay(isSelectCityName.value)">
+            <option selected>Select City...</option>
+            <option value="Pune">Pune</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Thane">Thane</option>
+            <option value="Amravati">Amravati</option>
+            <option value="Nagpur">Nagpur</option>
+        </select>
+    </div>
+</div>
+
+<!-- ngModel -->
+<div class="row my-5">
+    <div class="col-sm-12">
+        <select class="custom-select" id="inputGroupSelect01" aria-label="selectState" [(ngModel)]="myCityName"
+            (change)="onCityName(myCityName)">
+            <option [value]="''" selected>Select City...</option>
+            <option value="Pune">Pune</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Thane">Thane</option>
+            <option value="Amravati">Amravati</option>
+            <option value="Nagpur">Nagpur</option>
+        </select>
+    </div>
+</div>
+
+<div class="card my-3">
+    <div class="card-header">
+        <h3 class="text-info text-center">Search Bar Use In Input Event</h3>
+    </div>
+    <div class="card-body">
+        <div class="col-sm-6">
+            <input type="text" name="username" id="username" class="form-control" aria-label="username"
+                placeholder="Enter Your UserNmae...." [(ngModel)]="myUserName" (input)="onUserName(myUserName)">
+        </div>
+        <div class="col-sm-6">
+            <p>User Name := {{myUserName | uppercase }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="card my-3">
+    <div class="card-header">
+        <h3 class="text-info text-center">Search Bar Use In KeyDown</h3>
+    </div>
+    <div class="card-body">
+        <div class="col-sm-6">
+            <input type="text" name="username" id="username" class="form-control" aria-label="username"
+                placeholder="Enter Your UserNmae...." [(ngModel)]="mySearchInputText" (keydown)="onKeyDownSearch($event,mySearchInputText)">
+        </div>
+        <div class="col-sm-6">
+            <p>Search Name := **{{ searchName | uppercase }}**</p>
+        </div>
+    </div>
+</div>
+
+<h3 class="text-success my-5">Two Data Binding</h3>
+<div class="card my-3">
+    <div class="card-header">
+        <h3 class="text-info text-center">Search Bar Use NgModel</h3>
+    </div>
+    <div class="card-body">
+        <div class="col-sm-6">
+            <input type="text" name="username" id="username" class="form-control" aria-label="username"
+                placeholder="Enter Your UserNmae...." [(ngModel)]="myCourseName">
+        </div>
+        <div class="col-sm-6">
+            <p>Search Name := **{{ myCourseName | uppercase }}**</p>
+        </div>
+        <div class="col-sm-6">
+            <button class="btn btn-outline-primary" (click)="onChangeCourseName('Javascript')">change courseName</button>
+            <button class="btn btn-outline-warning mx-4" (click)="onChangeCurrentCourseNmae()">change courseName</button>
+        </div>
+    </div>
+</div>
+
+<div class="card my-3">
+    <div class="card-header">
+        <h3 class="text-info text-center">Search Bar Use Value as well as input Event and Signal</h3>
+    </div>
+    <div class="card-body">
+        <div class="col-sm-6">
+            <input type="text" name="username" id="username" class="form-control" aria-label="username"
+                placeholder="Enter Your UserNmae...." [value]="mySingalCourseName()" (input)="mySingalCourseName.set($event.target.value)">
+        </div>
+        <div class="col-sm-6">
+            <p>Search Name := **{{ mySingalCourseName() | uppercase }}**</p>
+        </div>
+        <div class="col-sm-6">
+            <button class="btn btn-outline-secondary" (click)="onChangeCourseNameSingal()">change courseSignalName</button>
+        </div>
+    </div>
+</div>
